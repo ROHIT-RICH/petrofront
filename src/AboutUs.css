@@ -1,0 +1,124 @@
+.about-us-container {
+  padding: 60px 10%;
+  background: linear-gradient(135deg, #0f1d24, #203a43, #2c5364);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+}
+
+.about-us-header {
+  text-align: center;
+  margin-bottom: 50px;
+  animation: fadeInDown 1s ease-in-out;
+}
+
+.about-us-header h1 {
+  font-size: 46px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.about-us-header p {
+  font-size: 18px;
+  color: #dcdcdc;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.8;
+}
+
+.about-us-content {
+  width: 100%;
+  max-width: 950px;
+}
+
+.about-us-section {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  margin-bottom: 35px;
+  backdrop-filter: blur(12px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.about-us-section:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+}
+
+.about-us-section li{
+  background-color: rgba(255, 255, 255, 0.1);
+  
+}
+
+.about-us-content h2 {
+  font-size: 28px;
+  color: #f9f9f9;
+  margin-bottom: 15px;
+  border-left: 5px solid #9b59b6;
+  padding-left: 12px;
+  font-weight: 600;
+}
+
+.about-us-content p,
+.about-us-content ul {
+  font-size: 16px;
+  color: #e0e0e0;
+  line-height: 1.8;
+}
+
+.about-us-content ul {
+  list-style: none;
+  padding: 0;
+}
+
+.about-us-content ul li {
+  margin-bottom: 12px;
+  padding-left: 28px;
+  position: relative;
+  font-weight: 500;
+}
+
+.about-us-content ul li::before {
+  content: "★";
+  position: absolute;
+  left: 0;
+  color: #ffcb05;
+  font-size: 18px;
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-us-container {
+    padding: 40px 20px;
+  }
+
+  .about-us-header h1 {
+    font-size: 34px;
+  }
+
+  .about-us-header p {
+    font-size: 16px;
+  }
+
+  .about-us-content h2 {
+    font-size: 22px;
+  }
+}

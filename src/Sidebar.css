@@ -1,0 +1,161 @@
+/* Sidebar base */
+.filterr {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 260px;
+  height: 100%;
+  background: linear-gradient(135deg, #1a237e, #283593);
+  color: #fff;
+  padding: 20px;
+  transform: translateX(-100%);
+  transition: transform 0.3s ease-in-out;
+  z-index: 1001;
+  overflow-y: auto;
+  border-top-right-radius: 12px;   /* Rounded edge */
+  border-bottom-right-radius: 12px;
+}
+
+.filterr.open {
+  transform: translateX(0);
+}
+
+/* Overlay */
+.filter-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease;
+  z-index: 1000;
+}
+
+.filter-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Headings */
+.filterr h2 {
+  margin-bottom: 20px;
+  font-size: 1.3rem;
+  color: #ff80ab;
+}
+
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-section h3 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+  color: #ff80ab;
+}
+
+/* Modern Select Styling */
+.filter-section select {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  outline: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-size: 0.95rem;
+  appearance: none; /* remove default arrow */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  transition: border 0.3s, background 0.3s;
+}
+
+/* Hover + Focus */
+.filter-section select:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: #ff80ab;
+}
+
+.filter-section select:focus {
+  border-color: #ff80ab;
+  box-shadow: 0 0 6px rgba(255, 128, 171, 0.4);
+}
+
+/* Custom arrow */
+.filter-section {
+  position: relative;
+}
+
+.filter-section::after {
+  content: "▼";
+  font-size: 0.7rem;
+  color: #ff80ab;
+  position: absolute;
+  right: 14px;
+  top: 42px;
+  pointer-events: none;
+  transition: transform 0.3s;
+}
+
+.filter-section select:focus + .filter-section::after {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Options */
+.filter-section select option {
+  background: #1a237e;
+  color: #fff;
+  padding: 10px;
+}
+
+/* Buttons */
+.toggle-filter-btn,
+.apply-btn,
+.close-filter-btn {
+  background: #ff80ab;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+/* Floating Filter Button */
+.toggle-filter-btn {
+  position: fixed;
+  top: 20%;
+  left: 20px;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #1a237e, #283593);
+  color: #fff;
+  border: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  transition: all 0.3s ease;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Icon inside */
+/* .toggle-filter-btn::before {
+  content: "☰";
+  font-size: 1.3rem;
+  line-height: 1;
+} */
+
+/* Hover effect */
+.toggle-filter-btn:hover {
+  background: linear-gradient(135deg, #283593, #3949ab);
+  transform: translateY(-50%) scale(1.1);
+}

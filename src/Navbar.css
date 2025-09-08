@@ -1,0 +1,183 @@
+/* ================= NAVBAR BASE ================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #1a237e, #3949ab); /* cool gradient */
+  padding: 12px 24px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ========== LEFT SECTION ========== */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.logoheading {
+  color: #ffffff; /* white text for contrast */
+}
+
+.browse-categories {
+  color: #e0e0e0;
+}
+.browse-categories:hover {
+  color: #ff80ab; /* nice accent */
+}
+
+.dropdown {
+  position: absolute;
+  top: 120%;
+  left: 0;
+  width: 220px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 10px 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.25s ease-in-out;
+  z-index: 99;
+}
+
+.dropdown.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.dropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown li {
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.dropdown li:hover {
+  background: #f0f2ff;
+  color: #1a237e;
+}
+
+/* ========== CENTER SECTION (SEARCH) ========== */
+.navbar-center {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.search-input {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+.search-input::placeholder {
+  color: #f1f1f1;
+}
+.search-input:focus {
+  border-color: #ff80ab;
+  box-shadow: 0 0 8px rgba(255, 128, 171, 0.4);
+}
+
+/* ========== RIGHT SECTION (CART + USER) ========== */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-btn {
+  border: 1px solid #fff;
+  color: #fff;
+}
+.nav-btn:hover {
+  background: #d81b60;
+  color: #1a237e;
+}
+
+/* Login button standout */
+.login-btn {
+  background: #1a237e;
+  border: 1px solid #fff;
+  color: #fff;
+}
+.login-btn:hover {
+  background: #d81b60;
+}
+
+/* User dropdown */
+.user-dropdown {
+  position: relative;
+}
+
+.user-dropdown .arrow {
+  margin-left:0.5rem;
+  border: solid #fff3f3;
+  border-width: 0 2px 2px 0;
+  display: inline-block;
+  padding: 4px;
+  transform: rotate(45deg);
+  transition: transform 0.3s;
+}
+
+.user-dropdown .arrow.open {
+  transform: rotate(-135deg);
+}
+
+/* User menu dropdown */
+.user-dropdown .dropdown {
+  right: 0;
+  left: auto;
+  min-width: 180px;
+}
+
+.user-dropdown .dropdown li {
+  font-size: 0.95rem;
+}
+
+.user-dropdown .dropdown li:hover {
+  background: #f0f2ff;
+}
+
+/* ========== RESPONSIVENESS ========== */
+@media (max-width: 992px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .navbar-center {
+    order: 3;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .search-input {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .logoheading {
+    font-size: 1.2rem;
+  }
+
+  .nav-btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .browse-categories {
+    font-size: 0.9rem;
+  }
+}

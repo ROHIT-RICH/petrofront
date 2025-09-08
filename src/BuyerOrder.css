@@ -1,0 +1,127 @@
+/* BuyerOrder.css */
+
+/* Base container */
+.buyer-orders {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: "Poppins", Arial, sans-serif;
+  color: #2c3e50;
+  background-color: #f5f7fa;
+}
+
+.buyer-orders h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 40px;
+  color: #34495e;
+}
+
+/* Orders list layout */
+.orders-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+/* Individual order card */
+.order-card {
+  flex: 1 1 350px;
+  background: linear-gradient(145deg, #ffffff, #f0f4f8);
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.order-card h3 {
+  margin-top: 0;
+  font-size: 1.4rem;
+  color: #1f2d3d;
+  margin-bottom: 15px;
+}
+
+/* Status badge */
+.order-card .status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.status-pending { background-color: #f39c12; }
+.status-processing { background-color: #3498db; }
+.status-shipped { background-color: #9b59b6; }
+.status-delivered { background-color: #27ae60; }
+.status-cancelled { background-color: #e74c3c; }
+
+/* Order info */
+.order-card p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+}
+
+.order-card ul {
+  margin: 8px 0 12px 20px;
+}
+
+.order-card ul li {
+  margin-bottom: 4px;
+}
+
+/* Cancel button */
+.cancel-btn {
+  background: #e74c3c;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.cancel-btn:hover {
+  background: #c0392b;
+  transform: scale(1.05);
+}
+
+/* Shipping address */
+.order-card .shipping-address {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  background-color: #ecf0f1;
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .orders-list {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .order-card {
+    flex: 1 1 100%;
+    padding: 20px;
+  }
+
+  .cancel-btn {
+    width: 100%;
+    text-align: center;
+  }
+}
